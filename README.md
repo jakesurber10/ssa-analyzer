@@ -6,9 +6,9 @@
 
 > **Built with Python 3.12** using pandas + openpyxl.
 
-A Python command-line tool that reads a Kroger / Dillons **Store Space
+A Python command-line tool that reads a grocery retailer's **Store Space
 Allocation (SSA)** workbook and produces a clean summary comparing the
-**recommended (KCSD Target) layout** against **what is currently set in the
+**recommended (Target) layout** against **what is currently set in the
 store**.
 
 Retail merchandisers use SSA files to decide how much shelf space each
@@ -31,7 +31,7 @@ Given an SSA `.xlsx`, it prints:
   inventory turns for each group, sorted by how much space it uses.
 - **Top 10 planograms by movement** — the fastest-selling sections by units.
 - **Biggest space gaps vs. the recommended layout** — where the store gives a
-  category noticeably more or less space than KCSD recommends.
+  category noticeably more or less space than the recommendation.
 
 It can also export the cleaned data and the group summary to a new Excel file.
 
@@ -104,7 +104,7 @@ python space_recommender.py "Store SSA.xlsx" --out recommendations.xlsx
 **How it decides (and why it's *relative*):** it compares each line's Days of
 Supply (DOS) to the recommended Target DOS in the file, then **ranks every line
 against the others**. This matters: a typical store runs a higher DOS than the
-KCSD target on almost every line, so a naive "is DOS above target?" test would
+recommended target on almost every line, so a naive "is DOS above target?" test would
 say "shrink everything" -- which is useless, because space is a *reallocation*.
 Instead the tool flags the **loosest** lines (give space back) and the
 **tightest** lines (need more), leaving the balanced middle on Hold.

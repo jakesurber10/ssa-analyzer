@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Excel data files — NEVER commit real store SSA data (proprietary Kroger info).
+# Excel data files — NEVER commit real store SSA data (proprietary retailer info).
 # Keep the analysis code public; keep the data local.
 *.xlsx
 *.xls

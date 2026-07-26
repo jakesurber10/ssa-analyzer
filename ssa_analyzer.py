@@ -1,8 +1,8 @@
 """
 SSA Analyzer
 ============
-Reads a Kroger/Dillons "Store Space Allocation" (SSA) workbook and prints a
-clean summary comparing the recommended (KCSD Target) planogram layout against
+Reads a grocery retailer's "Store Space Allocation" (SSA) workbook and prints a
+clean summary comparing the recommended (Target) planogram layout against
 what is currently set in the store.
 
 This is a beginner-friendly project. Almost every block below has a comment
@@ -53,7 +53,7 @@ COLUMNS = {
     "fixture":      6,    # fixture type, e.g. "Multi-Deck"
     "description":  15,   # sub-category, e.g. "Package Lettuce"
 
-    # --- KCSD Target block (the RECOMMENDED planogram) ---
+    # --- Target block (the RECOMMENDED planogram) ---
     "target_pog":       21,   # full POG name, e.g. "DNNN_LNNNNN_..._F012_MX ..."
     "target_sku":       22,
     "target_turns":     23,
@@ -203,7 +203,7 @@ def print_report(df, summary, source_path):
         print(f"  {row['description'][:31]:<32}{row['group'][:21]:<22}{row['store_mvt']:>10,.0f}")
 
     # --- Biggest space differences vs the recommended layout ---
-    # These are the groups where the store deviates most from KCSD's target.
+    # These are the groups where the store deviates most from the recommended target.
     print(f"\n{line}\n  BIGGEST SPACE GAPS vs. RECOMMENDED (store - target)\n{line}")
     gaps = summary.reindex(summary["capacity_vs_target"].abs().sort_values(ascending=False).index)
     print(f"  {'Group':<28}{'Store':>9}{'Target':>9}{'Diff':>9}")
@@ -233,7 +233,7 @@ def export(df, summary, out_path):
 # ---------------------------------------------------------------------------
 def main():
     # argparse reads what the user typed after the script name.
-    parser = argparse.ArgumentParser(description="Summarize a Kroger/Dillons SSA workbook.")
+    parser = argparse.ArgumentParser(description="Summarize a grocery retailer's SSA workbook.")
     parser.add_argument("ssa_file", help="Path to the SSA .xlsx file")
     parser.add_argument("--out", help="Optional path to save an Excel summary", default=None)
     args = parser.parse_args()

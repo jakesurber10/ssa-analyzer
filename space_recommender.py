@@ -46,7 +46,7 @@ from ssa_analyzer import load_ssa
 # ---------------------------------------------------------------------------
 
 # Space is a REALLOCATION, not an absolute call. This store (like many) runs a
-# higher DOS than the KCSD target on almost every line, so a raw "is DOS above
+# higher DOS than the recommended target on almost every line, so a raw "is DOS above
 # target?" test would say "shrink everything" -- useless. Instead we RANK every
 # line's DOS-vs-target gap against all the other lines and act on the extremes:
 #   - the loosest 25% (most overspaced relative to target) -> Decrease
