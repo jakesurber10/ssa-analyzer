@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Excel data files — NEVER commit real store SSA data (proprietary Kroger info).
+# Keep the analysis code public; keep the data local.
+*.xlsx
+*.xls
+*.csv
+
+# OS / editor cruft
+desktop.ini
+.DS_Store
+.vscode/
